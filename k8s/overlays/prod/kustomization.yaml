@@ -1,0 +1,17 @@
+# Production (AWS EKS) = base files + the changes below.
+# Deploy:  kubectl apply -k k8s/overlays/prod
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - path: ingress-alb.yaml           # AWS Application Load Balancer instead of nginx
+  - path: service-healthchecks.yaml  # tell the ALB which path to health-check
+  - path: service-monitoring.yaml    # labels/port name for Prometheus (later)
+images:                              # the CI/CD pipeline replaces newTag with the commit SHA
+  - name: devops-backend
+    newName: docker.io/srajesh18/devops-backend
+    newTag: v1
+  - name: devops-frontend
+    newName: docker.io/srajesh18/devops-frontend
+    newTag: v1

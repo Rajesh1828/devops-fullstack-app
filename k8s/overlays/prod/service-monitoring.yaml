@@ -1,0 +1,12 @@
+# Lets Prometheus (ServiceMonitor) find the backend later.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: devops-app
+  labels:
+    app: backend
+spec:
+  ports:
+    - port: 4000
+      name: http

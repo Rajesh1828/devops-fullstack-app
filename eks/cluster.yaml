@@ -1,0 +1,27 @@
+# Create:  eksctl create cluster -f eks/cluster.yaml   (15-20 min, costs money!)
+# Delete:  eksctl delete cluster -f eks/cluster.yaml
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: devops-app-eks
+  region: ap-south-1
+
+accessConfig:
+  authenticationMode: API_AND_CONFIG_MAP   # lets us give GitHub access with "access entries"
+
+iam:
+  withOIDC: true          # lets pods get AWS permissions with no stored keys
+
+managedNodeGroups:
+  - name: default
+    instanceType: t3.medium   # 2 CPU, 4 GB RAM, x86 (amd64)
+    minSize: 1
+    maxSize: 3
+    desiredCapacity: 2        # 2 servers
+    privateNetworking: true   # servers not reachable from the internet
+    volumeSize: 20
+
+addons:
+  - name: aws-ebs-csi-driver  # lets Kubernetes create AWS disks (needed by Postgres)
+    wellKnownPolicies:
+      ebsCSIController: true

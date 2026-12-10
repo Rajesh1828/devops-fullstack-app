@@ -1,0 +1,12 @@
+# Apply only if "kubectl get storageclass" shows no (default) line.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"   # used when YAML names no type
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer    # create the disk in the same zone as the pod
+allowVolumeExpansion: true
+parameters:
+  type: gp3

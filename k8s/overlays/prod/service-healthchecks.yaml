@@ -1,0 +1,16 @@
+# The ALB checks "/" by default; the backend returns 404 there -> 503 errors.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: devops-app
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: devops-app
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz

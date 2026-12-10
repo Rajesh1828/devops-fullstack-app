@@ -1,0 +1,104 @@
+name: CI/CD
+
+# push to main : test -> integration -> build & push images -> (approve) -> deploy to EKS
+# pull request : test -> integration only (nothing pushed, nothing deployed)
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  AWS_REGION: ap-south-1
+  CLUSTER_NAME: devops-app-eks
+  REGISTRY: docker.io/srajesh18
+  OVERLAY: k8s/overlays/prod
+
+permissions:
+  contents: read
+  id-token: write          # lets the deploy job log in to AWS with OIDC (no stored keys)
+
+jobs:
+  # 1. Is the code correct?
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Backend - typecheck, test, build
+        working-directory: backend
+        run: npm ci && npm run typecheck && npm test && npm run build
+      - name: Frontend - build
+        working-directory: frontend
+        run: npm ci && npm run build
+
+  # 2. Does the whole app work together (real Postgres)?
+  integration:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: ./scripts/smoke-test.sh http://localhost:8080
+      - if: always()
+        run: docker compose logs && docker compose down -v
+
+  # 3. Build the 2 images and push them to Docker Hub (main branch only)
+  build-push:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: integration
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.service }}
+          push: true
+          tags: ${{ env.REGISTRY }}/devops-${{ matrix.service }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+      - name: Security scan (fail on CRITICAL with a fix available)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.REGISTRY }}/devops-${{ matrix.service }}:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  # 4. Deploy to EKS (waits for approval in the "production" environment)
+  deploy:
+    needs: build-push
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: aws eks update-kubeconfig --name $CLUSTER_NAME --region $AWS_REGION
+      - name: Install kustomize
+        run: |
+          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+          sudo mv kustomize /usr/local/bin/
+      - name: Use the images just built
+        working-directory: ${{ env.OVERLAY }}
+        run: |
+          kustomize edit set image devops-backend=$REGISTRY/devops-backend:${{ github.sha }}
+          kustomize edit set image devops-frontend=$REGISTRY/devops-frontend:${{ github.sha }}
+      - run: kubectl apply -k $OVERLAY
+      - run: kubectl -n devops-app rollout status deploy/backend  --timeout=300s
+      - run: kubectl -n devops-app rollout status deploy/frontend --timeout=300s
+      - name: Smoke test production
+        run: |
+          HOST=$(kubectl -n devops-app get ingress devops-app -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+          for i in $(seq 1 30); do curl -fs "http://$HOST/" >/dev/null && break; sleep 10; done
+          ./scripts/smoke-test.sh "http://$HOST"

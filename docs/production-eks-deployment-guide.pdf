@@ -1,0 +1,736 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 7251 >>
+stream
+BT
+0.10 0.22 0.38 rg /F2 21.0 Tf 1 0 0 1 48 738.0 Tm (DevOps Full-Stack App: From Step 0 to Production on Amazon EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 706.0 Tm (Project guide * 10 December 2026) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 689.0 Tm (This guide uses the repository in devops-fullstack-app/: React 19 + Vite frontend, Express 5 + TypeScript) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 677.0 Tm (    API, PostgreSQL, Docker, Kubernetes/Kustomize, and Prometheus/Grafana. It starts from a developer) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 665.0 Tm (    laptop and ends with a production-shaped AWS deployment, automated delivery, observability, rollback,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 653.0 Tm (    and teardown.) Tj
+0.25 0.30 0.35 rg /F1 9.0 Tf 1 0 0 1 48 636.0 Tm (The AWS console and service capabilities change. Before running commands, select a currently supported) Tj
+0.25 0.30 0.35 rg /F1 9.0 Tf 1 0 0 1 48 624.0 Tm (    EKS Kubernetes version and compatible add-on/controller versions for your region. The commands) Tj
+0.25 0.30 0.35 rg /F1 9.0 Tf 1 0 0 1 48 612.0 Tm (    deliberately discover a compatible EKS version instead of pinning a stale one. AWS resources incur) Tj
+0.25 0.30 0.35 rg /F1 9.0 Tf 1 0 0 1 48 600.0 Tm (    charges; destroy practice resources when finished.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 576.0 Tm (1. The decisions in one minute) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 549.0 Tm (| Question | Recommended for this project | Why |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 539.6 Tm (|---|---|---|) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 530.2 Tm (| CI/CD | GitHub Actions with AWS OIDC | The source is in GitHub; no long-lived AWS access key in) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 520.8 Tm (    GitHub secrets. One workflow can test, scan, build, push, and deploy. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 511.4 Tm (| AWS-native alternative | CodePipeline + CodeBuild, optionally the CodePipeline EKS deploy action |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 502.0 Tm (    AWS manages pipeline/build execution and IAM. This is a good fit when the organization standardizes) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 492.6 Tm (    on AWS. EKS deploy action is a V2 pipeline feature. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 483.2 Tm (| Image registry | Amazon ECR | Private by default in your AWS account, IAM integrated, close to EKS,) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 473.8 Tm (    lifecycle/scanning support. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 464.4 Tm (| Public alternative | Docker Hub | Familiar and easy for public images, but private pulls require) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 455.0 Tm (    credentials and rate/plan limits matter. Use ECR for this AWS-hosted app. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 445.6 Tm (| Kubernetes | EKS managed control plane + managed node group | AWS runs the control plane; you still) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 436.2 Tm (    operate workloads, nodes, add-ons, capacity, security, and upgrades. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 426.8 Tm (| Database | Amazon RDS for PostgreSQL, Multi-AZ for production | Persistent managed database, backups,) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 417.4 Tm (    patching options, and independent lifecycle from pods. Do not use the project's single-replica) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 408.0 Tm (    in-cluster Postgres StatefulSet for production data. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 398.6 Tm (| Public entry | AWS Load Balancer Controller + ALB Ingress + ACM TLS | ALB is an AWS-managed HTTP\(S\)) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 389.2 Tm (    edge and routes /api and / to Kubernetes Services. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 379.8 Tm (| Secrets | AWS Secrets Manager + EKS Pod Identity/IRSA, CSI provider or External Secrets | Keep) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 370.4 Tm (    credentials out of Git and image layers. Scope access to the backend workload. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 361.0 Tm (| Deploy definition | Kustomize overlays \(already in repo\) or Helm | Kustomize is already used here and) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 351.6 Tm (    works well for a small app. Use immutable Git SHA image tags. |) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 337.2 Tm (Pipeline terminology: CI means test/build/scan. CD means changing the running environment. CodePipeline) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 325.2 Tm (    is a pipeline orchestrator, CodeBuild runs commands/builds, and ECR stores images. CodeDeploy is not) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 313.2 Tm (    the default EKS deployment engine; use Kubernetes/Helm/Kustomize with CodeBuild or CodePipeline's EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 301.2 Tm (    deploy action. AWS documents that EKS action as a V2 pipeline action and it can deploy Helm or) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 289.2 Tm (    Kubernetes configuration. AWS CodePipeline EKS tutorial) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 265.2 Tm (2. What we are deploying) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 233.2 Tm (Developer -> GitHub Pull Request -> CI checks) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 224.1 Tm (                              merge to main) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 215.0 Tm (                   build/test/scan frontend + API images) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 205.9 Tm (                        push immutable tags to ECR) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 196.8 Tm (                             deploy to EKS) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 182.7 Tm (Browser -> Route 53 DNS -> ACM HTTPS -> ALB \(AWS Load Balancer Controller\)) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 173.6 Tm (                                           | / -> frontend Service -> nginx Pods) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 164.5 Tm (                                           | /api -> backend Service -> API Pods) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 155.4 Tm (                                                                  | -> RDS PostgreSQL) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 146.3 Tm (EKS nodes pull images from ECR using node IAM role) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 137.2 Tm (Backend reads DB secret from Secrets Manager using workload IAM identity) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 128.1 Tm (Metrics/logs -> Prometheus/Grafana or AWS CloudWatch/Managed Prometheus) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 109.0 Tm (The frontend nginx config already proxies /api/ to service backend:4000, and serves the SPA on port 8080.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 97.0 Tm (    In Kubernetes the frontend Service resolves backend inside the namespace, so the same proxy works.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 85.0 Tm (    The current Ingress uses ingressClassName: nginx; for AWS ALB, replace it with an ALB Ingress) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 73.0 Tm (    definition and install AWS Load Balancer Controller.) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 1 of 11) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5290 >>
+stream
+BT
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 738.0 Tm (3. Step 0 - account, repo, prerequisites) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 711.0 Tm (Use a non-root IAM Identity Center/federated administrator for initial setup, MFA, and a dedicated AWS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 699.0 Tm (    account for practice. Choose one region and keep EKS, ECR, RDS, and pipeline resources there. The) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 687.0 Tm (    existing optional workflow uses ap-south-1; substitute your region consistently.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 670.0 Tm (Install locally: Git, Node.js 24 \(match Docker and CI\), npm, Docker, AWS CLI v2, kubectl, eksctl, helm,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 658.0 Tm (    and optionally kustomize. Configure short-lived AWS credentials \(for example AWS IAM Identity) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 646.0 Tm (    Center\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 624.0 Tm (aws configure sso) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 614.9 Tm (aws sso login --profile devops) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 605.8 Tm (export AWS_PROFILE=devops) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 596.7 Tm (export AWS_REGION=ap-south-1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 587.6 Tm (aws sts get-caller-identity) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 568.5 Tm (Do not commit .env, kubeconfigs, AWS credentials, database passwords, or generated secrets. The repo) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 556.5 Tm (    .gitignore ignores .env; keep that protection. GitHub Actions must use OIDC, not AWS_ACCESS_KEY_ID /) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 544.5 Tm (    AWS_SECRET_ACCESS_KEY repository secrets.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 520.5 Tm (4. Step 1 - understand and run the app locally) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 493.5 Tm (The source of truth is backend/src and frontend/src. The backend has /health \(process liveness\), /ready) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 481.5 Tm (    \(database readiness\), /metrics \(Prometheus\), and /api/tasks. server.ts waits for Postgres, creates) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 469.5 Tm (    the task table, then listens. The frontend calls /api and nginx proxies it to the API.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 447.5 Tm (cd devops-fullstack-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 438.4 Tm (cp .env.example .env) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 429.3 Tm (make install) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 420.2 Tm (make dev-db) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 401.1 Tm (In two terminals, run make dev-backend and make dev-frontend. Open http://localhost:5173; API health is) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 389.1 Tm (    http://localhost:4000/health. Then run make test as a local quality check. Do not put production) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 377.1 Tm (    credentials in this local .env.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 353.1 Tm (5. Step 2 - containerize and prove the stack) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 326.1 Tm (The existing Dockerfiles use a build stage and a smaller runtime stage; the backend runs as the non-root) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 314.1 Tm (    node user and frontend uses unprivileged nginx. Compose starts Postgres, API, and frontend with) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 302.1 Tm (    health checks.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 280.1 Tm (make up) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 271.0 Tm (make smoke) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 261.9 Tm (docker compose ps) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 252.8 Tm (docker compose logs --tail=100) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 243.7 Tm (make down) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 224.6 Tm (For production, keep image tags immutable \(<git-sha>\), scan images, avoid putting secrets in Docker build) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 212.6 Tm (    args or layers, and rebuild from lockfiles \(npm ci\). Consider pinning base images by digest and) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 200.6 Tm (    reviewing Dependabot/Renovate updates.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 176.6 Tm (6. Step 3 - AWS foundation and EKS cluster) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 144.6 Tm (6.1 Create the cluster with eksctl) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 123.1 Tm (eksctl creates the EKS control plane, VPC/subnets, and managed node group. This starter config has two) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 111.1 Tm (    private worker nodes across multiple AZs and enables OIDC. Choose instance type/capacity based on) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 99.1 Tm (    workload and budget; t3.medium is a learning baseline, not a sizing promise. For a strict production) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 87.1 Tm (    environment, use a reviewed VPC design, private API endpoint, controlled egress/NAT or VPC endpoints,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 75.1 Tm (    organization guardrails, and infrastructure as code \(eksctl config, Terraform/OpenTofu, or CDK\).) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 2 of 11) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5953 >>
+stream
+BT
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 738.0 Tm (# cluster.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 728.9 Tm (apiVersion: eksctl.io/v1alpha5) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 719.8 Tm (kind: ClusterConfig) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 710.7 Tm (metadata:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 701.6 Tm (  name: devops-app-eks) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 692.5 Tm (  region: ap-south-1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 683.4 Tm (  # Omit version to let eksctl select the current default, then record it.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 674.3 Tm (iam:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 665.2 Tm (  withOIDC: true) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 656.1 Tm (vpc:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 647.0 Tm (  nat:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 637.9 Tm (    gateway: HighlyAvailable) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 628.8 Tm (managedNodeGroups:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 619.7 Tm (  - name: app-workers) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 610.6 Tm (    instanceType: t3.medium) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 601.5 Tm (    minSize: 2) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 592.4 Tm (    desiredCapacity: 2) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 583.3 Tm (    maxSize: 4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 574.2 Tm (    privateNetworking: true) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 565.1 Tm (    volumeSize: 30) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 541.0 Tm (eksctl create cluster -f cluster.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 531.9 Tm (aws eks update-kubeconfig --region "$AWS_REGION" --name devops-app-eks) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 522.8 Tm (kubectl get nodes -o wide) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 513.7 Tm (kubectl get pods -A) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 504.6 Tm (aws eks describe-cluster --name devops-app-eks --region "$AWS_REGION" \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 495.5 Tm (  --query 'cluster.version' --output text) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 476.4 Tm (EKS charges for the control plane and AWS resources. Node EC2, NAT gateways, load balancers, EBS, RDS,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 464.4 Tm (    logs, and data transfer are separate cost drivers. Use AWS Cost Explorer/Budgets and delete practice) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 452.4 Tm (    clusters. AWS recommends private subnets where possible. EKS cluster creation eksctl cluster config) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 430.4 Tm (6.2 Install required cluster add-ons) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 408.9 Tm (Confirm the VPC CNI, CoreDNS, kube-proxy, and EBS CSI driver are healthy. EKS managed add-ons are) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 396.9 Tm (    preferable for AWS-supported components. EBS CSI is needed for Kubernetes PVC-backed volumes; the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 384.9 Tm (    production database will be RDS, but other stateful workloads may need it. Use the compatible add-on) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 372.9 Tm (    version for the cluster's Kubernetes version.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 350.9 Tm (aws eks list-addons --cluster-name devops-app-eks --region "$AWS_REGION") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 341.8 Tm (kubectl -n kube-system get pods) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 322.7 Tm (Install AWS Load Balancer Controller following its current AWS setup guide: create/associate the cluster) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 310.7 Tm (    OIDC provider, create the controller IAM policy, bind a narrowly scoped IAM role to its service) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 298.7 Tm (    account \(IRSA or supported Pod Identity method\), and install the compatible Helm chart. Do not grant) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 286.7 Tm (    the controller administrator permissions. EKS load balancing guidance) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 264.7 Tm (6.3 Set up cluster access) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 243.2 Tm (Use EKS access entries and Kubernetes access policies/RBAC for human and automation roles. Give the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 231.2 Tm (    deployment role access only to the target namespace/resources it deploys. Avoid sharing an admin) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 219.2 Tm (    kubeconfig or using long-lived IAM user keys. EKS access entries) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 195.2 Tm (7. Step 4 - create ECR repositories and push a test image) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 168.2 Tm (Create one private repository per service. ECR authenticates through IAM; EKS worker node roles need pull) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 156.2 Tm (    access. CI needs push access. Enable tag immutability and image scanning in repository settings or) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 144.2 Tm (    create repositories with these settings in IaC.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 122.2 Tm (ACCOUNT_ID=$\(aws sts get-caller-identity --query Account --output text\)) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 113.1 Tm (BACKEND_REPO=devops-backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 104.0 Tm (FRONTEND_REPO=devops-frontend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 94.9 Tm (for repo in "$BACKEND_REPO" "$FRONTEND_REPO"; do) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 85.8 Tm (  aws ecr create-repository --repository-name "$repo" \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 76.7 Tm (    --image-tag-mutability IMMUTABLE \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 67.6 Tm (    --image-scanning-configuration scanOnPush=true \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 58.5 Tm (    --region "$AWS_REGION") Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 3 of 11) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 6703 >>
+stream
+BT
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 738.0 Tm (done) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 728.9 Tm (REGISTRY="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 719.8 Tm (aws ecr get-login-password --region "$AWS_REGION" | \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 710.7 Tm (  docker login --username AWS --password-stdin "$REGISTRY") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 701.6 Tm (docker build -t "$REGISTRY/$BACKEND_REPO:manual-test" ./backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 692.5 Tm (docker push "$REGISTRY/$BACKEND_REPO:manual-test") Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 673.4 Tm (For the real pipeline, use the full commit SHA as tag, never overwrite it. Optionally also publish a) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 661.4 Tm (    human-friendly branch tag, but deploy by SHA or image digest. Configure ECR lifecycle policies to) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 649.4 Tm (    expire old untagged/obsolete images only after a retention period. ECR keeps images in your AWS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 637.4 Tm (    account, while Docker Hub is an independent service and may need Kubernetes pull secrets for private) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 625.4 Tm (    repositories.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 601.4 Tm (8. Step 5 - move Postgres to Amazon RDS) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 569.4 Tm (8.1 Why not keep the checked-in Postgres StatefulSet?) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 547.9 Tm (k8s/02-postgres.yaml is a single replica and creates a small PVC. It is useful for learning Kubernetes) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 535.9 Tm (    persistence. Production database availability, patching, backups, point-in-time recovery, encryption,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 523.9 Tm (    monitoring, failover, and capacity should be managed independently of application pods. Use RDS for) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 511.9 Tm (    PostgreSQL \(Multi-AZ for production\), private subnets, encryption at rest, automated backups,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 499.9 Tm (    deletion protection, and TLS in transit. Aurora PostgreSQL is another option where its feature/cost) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 487.9 Tm (    profile is justified.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 470.9 Tm (Create a DB subnet group across at least two private AZ subnets. Create a security group whose inbound) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 458.9 Tm (    TCP 5432 source is the EKS worker/pod security group \(not 0.0.0.0/0\). Create an RDS instance with) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 446.9 Tm (    public access disabled. Store its password in Secrets Manager; do not use the sample app_password.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 429.9 Tm (Example CLI shape \(fill in real subnet/security-group IDs; use an approved engine version and instance) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 417.9 Tm (    class in your region\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 395.9 Tm (aws rds create-db-subnet-group \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 386.8 Tm (  --db-subnet-group-name devops-app-db-subnets \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 377.7 Tm (  --db-subnet-group-description 'Private subnets for devops app RDS' \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 368.6 Tm (  --subnet-ids subnet-aaaa subnet-bbbb --region "$AWS_REGION") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 354.5 Tm (# Create the RDS security group in the EKS VPC, then allow 5432 ONLY from) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 345.4 Tm (# the EKS node/pod security group \(replace sg- values\).) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 336.3 Tm (aws ec2 authorize-security-group-ingress --group-id sg-RDS \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 327.2 Tm (  --protocol tcp --port 5432 --source-group sg-EKS-WORKERS --region "$AWS_REGION") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 313.1 Tm (aws rds create-db-instance \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 304.0 Tm (  --db-instance-identifier devops-app-postgres \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 294.9 Tm (  --engine postgres --db-instance-class db.t4g.medium \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 285.8 Tm (  --allocated-storage 20 --storage-type gp3 --storage-encrypted \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 276.7 Tm (  --master-username appadmin --manage-master-user-password \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 267.6 Tm (  --db-name appdb --db-subnet-group-name devops-app-db-subnets \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 258.5 Tm (  --vpc-security-group-ids sg-RDS --no-publicly-accessible \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 249.4 Tm (  --backup-retention-period 7 --deletion-protection \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 240.3 Tm (  --region "$AWS_REGION") Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 221.2 Tm (This is a starting command, not a universal production sizing recommendation. Set Multi-AZ, maintenance) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 209.2 Tm (    window, backup retention, log exports, parameter group, and alarms according to the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 197.2 Tm (    availability/recovery target. --manage-master-user-password lets RDS manage the master credential in) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 185.2 Tm (    Secrets Manager; for an app, create a separate least-privilege DB user instead of giving the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 173.2 Tm (    application the master account. Verify DNS/network reachability from a temporary pod before) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 161.2 Tm (    deployment.) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 139.2 Tm (8.2 Store and mount the application secret) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 117.7 Tm (Create a Secrets Manager secret containing JSON fields such as username, password, and host. Grant only) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 105.7 Tm (    the backend service account identity permission to read that secret ARN. Install AWS Secrets and) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 93.7 Tm (    Configuration Provider \(ASCP\) for Secrets Store CSI Driver or External Secrets Operator. AWS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 81.7 Tm (    documents both IRSA and EKS Pod Identity; CSI mounts secrets as files, while External Secrets can) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 69.7 Tm (    sync to a Kubernetes Secret. Secrets Manager with EKS) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 4 of 11) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 6392 >>
+stream
+BT
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 738.0 Tm (Example Kubernetes shape for CSI \(replace secret ARN/region and use the supported identity setup; CSI) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 726.0 Tm (    mount files and adapt the app to read the mounted secret, or enable sync-to-Secret if env vars are) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 714.0 Tm (    required\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 692.0 Tm (apiVersion: secrets-store.csi.x-k8s.io/v1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 682.9 Tm (kind: SecretProviderClass) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 673.8 Tm (metadata:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 664.7 Tm (  name: app-db) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 655.6 Tm (  namespace: devops-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 646.5 Tm (spec:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 637.4 Tm (  provider: aws) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 628.3 Tm (  parameters:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 619.2 Tm (    region: ap-south-1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 610.1 Tm (    objects: |) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 601.0 Tm (      - objectName: "devops-app/prod/database") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 591.9 Tm (        objectType: "secretsmanager") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 582.8 Tm (        jmesPath:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 573.7 Tm (          - path: username) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 564.6 Tm (            objectAlias: username) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 555.5 Tm (          - path: password) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 546.4 Tm (            objectAlias: password) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 537.3 Tm (          - path: host) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 528.2 Tm (            objectAlias: host) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 509.1 Tm (The application currently expects DATABASE_URL. Either update configuration to read mounted secret files) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 497.1 Tm (    and build the connection string, or use External Secrets to sync to a Kubernetes Secret and map) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 485.1 Tm (    DATABASE_URL with valueFrom.secretKeyRef. Avoid logging it. Keep k8s/01-postgres-secret.yaml only for) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 473.1 Tm (    local learning; remove it from production overlays. Rotate credentials and test rotation behavior.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 449.1 Tm (9. Step 6 - make production Kubernetes configuration) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 422.1 Tm (Create k8s/overlays/prod/ with a Kustomization that reuses namespace, backend and frontend resources,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 410.1 Tm (    while excluding local Postgres and sample secret. Add patches for replicas, resource requests/limits,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 398.1 Tm (    ALB ingress, secret references, image tags, and production environment. Keep a separate dev/staging) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 386.1 Tm (    overlay to verify releases before prod.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 369.1 Tm (Key changes from current k8s/ manifests:) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 352.1 Tm (1. Remove 02-postgres.yaml and 01-postgres-secret.yaml from production resources.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 340.1 Tm (2. Set DATABASE_URL from the real secret provider; use a TLS-enforced RDS endpoint.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 328.1 Tm (3. Change image names from local placeholders to ECR and deploy immutable SHA tags/digests.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 316.1 Tm (4. Keep readiness/liveness probes and resource requests/limits. Add startup probes if initialization) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 304.1 Tm (    needs more time.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 292.1 Tm (5. Add PodDisruptionBudget, topology spread/anti-affinity across AZs, security context \(non-root,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 280.1 Tm (    read-only root filesystem where possible, drop capabilities\), and autoscaling after metrics are) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 268.1 Tm (    available.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 256.1 Tm (6. Replace nginx Ingress with ALB Ingress. Attach ACM certificate, redirect HTTP to HTTPS, use a real) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 244.1 Tm (    Route 53 hostname, and restrict admin paths if any.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 232.1 Tm (7. Run schema migrations as a one-off Kubernetes Job/release step before rollout. The current server.ts) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 220.1 Tm (    runs migration on every replica startup; move schema changes to a controlled migration command before) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 208.1 Tm (    production because concurrent replicas can race during more complex migrations.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 191.1 Tm (Example ALB Ingress \(ALB controller must be installed; replace domain and ACM ARN\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 169.1 Tm (apiVersion: networking.k8s.io/v1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 160.0 Tm (kind: Ingress) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 150.9 Tm (metadata:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 141.8 Tm (  name: devops-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 132.7 Tm (  namespace: devops-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 123.6 Tm (  annotations:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 114.5 Tm (    alb.ingress.kubernetes.io/scheme: internet-facing) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 105.4 Tm (    alb.ingress.kubernetes.io/target-type: ip) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 96.3 Tm (    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]') Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 87.2 Tm (    alb.ingress.kubernetes.io/ssl-redirect: '443') Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 78.1 Tm (    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:REGION:ACCOUNT:certificate/ID) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 69.0 Tm (spec:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 59.9 Tm (  ingressClassName: alb) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 5 of 11) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 5767 >>
+stream
+BT
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 738.0 Tm (  rules:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 728.9 Tm (    - host: app.example.com) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 719.8 Tm (      http:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 710.7 Tm (        paths:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 701.6 Tm (          - path: /api) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 692.5 Tm (            pathType: Prefix) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 683.4 Tm (            backend:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 674.3 Tm (              service: { name: backend, port: { number: 4000 } }) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 665.2 Tm (          - path: /) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 656.1 Tm (            pathType: Prefix) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 647.0 Tm (            backend:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 637.9 Tm (              service: { name: frontend, port: { number: 80 } }) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 618.8 Tm (The backend service target group health check must match /ready; frontend can use /healthz. Verify) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 606.8 Tm (    controller annotations/version against AWS docs for your controller release.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 589.8 Tm (Example overlay image mapping:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 567.8 Tm (# k8s/overlays/prod/kustomization.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 558.7 Tm (apiVersion: kustomize.config.k8s.io/v1beta1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 549.6 Tm (kind: Kustomization) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 540.5 Tm (namespace: devops-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 531.4 Tm (resources:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 522.3 Tm (  - ../../00-namespace.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 513.2 Tm (  - ../../03-backend.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 504.1 Tm (  - ../../04-frontend.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 495.0 Tm (  - ingress.yaml) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 485.9 Tm (images:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 476.8 Tm (  - name: devops-backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 467.7 Tm (    newName: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/devops-backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 458.6 Tm (    newTag: REPLACED_BY_PIPELINE) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 449.5 Tm (  - name: devops-frontend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 440.4 Tm (    newName: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/devops-frontend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 431.3 Tm (    newTag: REPLACED_BY_PIPELINE) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 412.2 Tm (Validate the rendered manifest before applying: kubectl kustomize k8s/overlays/prod. Use a real secret) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 400.2 Tm (    mechanism in the overlay; do not commit credentials in a YAML Secret.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 376.2 Tm (10. Step 7 - CI/CD option A: GitHub Actions + ECR \(recommended here\)) Tj
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 344.2 Tm (10.1 Configure GitHub OIDC trust) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 322.7 Tm (In AWS IAM, create an OIDC provider for https://token.actions.githubusercontent.com if not already) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 310.7 Tm (    present. Create a deploy role whose trust policy restricts aud to sts.amazonaws.com and sub to your) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 298.7 Tm (    exact GitHub organization/repository and protected branch or environment. Example trust-policy) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 286.7 Tm (    conditions \(replace owner/repo\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 264.7 Tm ({) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 255.6 Tm (  "Version": "2012-10-17",) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 246.5 Tm (  "Statement": [{) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 237.4 Tm (    "Effect": "Allow",) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 228.3 Tm (    "Principal": {"Federated": "arn:aws:iam::123456789012:oidc-) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 219.2 Tm (    provider/token.actions.githubusercontent.com"},) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 210.1 Tm (    "Action": "sts:AssumeRoleWithWebIdentity",) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 201.0 Tm (    "Condition": {) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 191.9 Tm (      "StringEquals": {"token.actions.githubusercontent.com:aud": "sts.amazonaws.com"},) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 182.8 Tm (      "StringLike": {"token.actions.githubusercontent.com:sub": "repo:OWNER/devops-fullstack-) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 173.7 Tm (    app:ref:refs/heads/main"}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 164.6 Tm (    }) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 155.5 Tm (  }]) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 146.4 Tm (}) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 127.3 Tm (Grant this role only needed ECR push actions for the two repositories and EKS describe-cluster. For) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 115.3 Tm (    Kubernetes access, create an EKS access entry for this role and associate the least-privilege access) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 103.3 Tm (    policy or bind Kubernetes RBAC to a namespace-scoped group. Do not attach AdministratorAccess.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 91.3 Tm (    Protect the GitHub production environment with reviewers/branch restrictions for production) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 79.3 Tm (    deployment.) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 6 of 11) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 6711 >>
+stream
+BT
+0.16 0.31 0.48 rg /F2 11.5 Tf 1 0 0 1 48 738.0 Tm (10.2 Workflow) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 716.5 Tm (Replace or adapt .github/workflows/ci.yml and .github/workflows/deploy-eks.yml. The existing CI already) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 704.5 Tm (    runs backend checks, frontend build, Compose integration, pushes GHCR images and scans them; change) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 692.5 Tm (    registry login/tag to ECR and deploy automatically only after successful CI \(or use a protected) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 680.5 Tm (    environment\). Keep the test and scan stages before deployment.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 663.5 Tm (Core workflow example \(the file can be expanded with the existing backend/frontend/integration jobs;) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 651.5 Tm (    versions of third-party actions should be pinned to reviewed commit SHAs in a hardened production) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 639.5 Tm (    repo\):) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 617.5 Tm (name: build-and-deploy) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 608.4 Tm (on:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 599.3 Tm (  push:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 590.2 Tm (    branches: [main]) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 581.1 Tm (permissions:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 572.0 Tm (  contents: read) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 562.9 Tm (  id-token: write) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 553.8 Tm (env:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 544.7 Tm (  AWS_REGION: ap-south-1) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 535.6 Tm (  EKS_CLUSTER: devops-app-eks) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 526.5 Tm (jobs:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 517.4 Tm (  build:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 508.3 Tm (    runs-on: ubuntu-latest) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 499.2 Tm (    permissions: { contents: read, id-token: write }) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 490.1 Tm (    steps:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 481.0 Tm (      - uses: actions/checkout@v4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 471.9 Tm (      - uses: aws-actions/configure-aws-credentials@v4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 462.8 Tm (        with:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 453.7 Tm (          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 444.6 Tm (          aws-region: ${{ env.AWS_REGION }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 435.5 Tm (      - uses: aws-actions/amazon-ecr-login@v2) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 426.4 Tm (        id: ecr) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 417.3 Tm (      - uses: docker/setup-buildx-action@v3) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 408.2 Tm (      - name: Build and push both immutable images) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 399.1 Tm (        env:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 390.0 Tm (          REGISTRY: ${{ steps.ecr.outputs.registry }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 380.9 Tm (          SHA: ${{ github.sha }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 371.8 Tm (        run: |) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 362.7 Tm (          docker buildx build --push -t "$REGISTRY/devops-backend:$SHA" ./backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 353.6 Tm (          docker buildx build --push -t "$REGISTRY/devops-frontend:$SHA" ./frontend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 344.5 Tm (      # Insert Trivy or ECR enhanced scanning policy here; fail on the chosen threshold.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 335.4 Tm (  deploy:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 326.3 Tm (    needs: build) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 317.2 Tm (    runs-on: ubuntu-latest) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 308.1 Tm (    environment: production) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 299.0 Tm (    permissions: { contents: read, id-token: write }) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 289.9 Tm (    steps:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 280.8 Tm (      - uses: actions/checkout@v4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 271.7 Tm (      - uses: aws-actions/configure-aws-credentials@v4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 262.6 Tm (        with:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 253.5 Tm (          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 244.4 Tm (          aws-region: ${{ env.AWS_REGION }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 235.3 Tm (      - uses: azure/setup-kubectl@v4) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 226.2 Tm (      - run: aws eks update-kubeconfig --name "$EKS_CLUSTER" --region "$AWS_REGION") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 217.1 Tm (      - name: Render immutable image refs) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 208.0 Tm (        run: |) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 198.9 Tm (          kustomize edit set image \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 189.8 Tm (            devops-backend="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/devops-) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 180.7 Tm (    backend:$GITHUB_SHA" \\) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 171.6 Tm (            devops-frontend="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/devops-) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 162.5 Tm (    frontend:$GITHUB_SHA") Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 153.4 Tm (        env:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 144.3 Tm (          ACCOUNT: ${{ secrets.AWS_ACCOUNT_ID }}) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 135.2 Tm (        working-directory: k8s/overlays/prod) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 126.1 Tm (      - run: kubectl apply -k k8s/overlays/prod) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 117.0 Tm (      - run: kubectl -n devops-app rollout status deploy/backend --timeout=5m) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 107.9 Tm (      - run: kubectl -n devops-app rollout status deploy/frontend --timeout=5m) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 98.8 Tm (      - run: ./scripts/smoke-test.sh https://app.example.com) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 79.7 Tm (Adjust the example before copying: add the actual test/integration jobs as needs; supply the production) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 67.7 Tm (    DNS; install a known kustomize version \(or use kubectl apply -k with Kustomize image substitutions) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 7 of 11) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 7250 >>
+stream
+BT
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 738.0 Tm (    generated into a temporary overlay\); ensure both jobs have ECR push permissions only where needed;) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 726.0 Tm (    and use a per-environment role. The snippet uses a GitHub secret only for the role ARN/account ID,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 714.0 Tm (    not AWS keys. In the current repository, kustomize edit set image needs the image name matching the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 702.0 Tm (    Kustomization images entries; test/render the resulting manifests in CI before rollout.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 685.0 Tm (GitOps alternative: CI builds/scans/pushes to ECR and updates a deployment repo; Argo CD or Flux running) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 673.0 Tm (    in the cluster reconciles manifests. This separates build credentials from cluster credentials and) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 661.0 Tm (    gives a clear desired-state history. It adds an operator/controller to maintain.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 637.0 Tm (11. Step 8 - CI/CD option B: AWS CodePipeline + CodeBuild) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 610.0 Tm (Choose this if the team wants AWS-managed orchestration and build workers. A common flow is GitHub) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 598.0 Tm (    Connection/CodeStar source -> CodeBuild test/build/scan/push to ECR -> approval -> CodePipeline EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 586.0 Tm (    deploy action \(Helm/Kubernetes\) or CodeBuild running kubectl/Helm. Configure CodeBuild role for ECR) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 574.0 Tm (    push; configure the pipeline deploy role/access entry for the cluster; keep roles least privilege.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 562.0 Tm (    Store artifacts in the CodePipeline S3 artifact bucket with encryption and lifecycle policy.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 545.0 Tm (Console setup outline:) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 528.0 Tm (1. Create a GitHub connection in Developer Tools Settings and authorize the intended repository.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 516.0 Tm (2. Create a CodeBuild project using that source, a Linux image, privileged mode for Docker builds, and a) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 504.0 Tm (    service role scoped to ECR push plus logs/artifacts. Add the same backend tests, frontend build,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 492.0 Tm (    integration test, and image scan gates used by the GitHub Actions path.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 480.0 Tm (3. Create a V2 CodePipeline with stages Source \(GitHub connection\), Build \(CodeBuild project\), optional) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 468.0 Tm (    Manual approval for production, and Deploy \(Amazon EKS\). Select Helm if the repository has a Helm) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 456.0 Tm (    chart; otherwise select Kubernetes manifest deployment and map its deployment files/image) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 444.0 Tm (    substitutions as described by the current console wizard.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 432.0 Tm (4. Give the pipeline role an EKS access entry and only the namespace-level Kubernetes permissions) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 420.0 Tm (    required. If using a private cluster, verify the deploy action's documented connectivity) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 408.0 Tm (    requirements; for a CodeBuild kubectl deployment, run the project in the VPC/subnets that can reach) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 396.0 Tm (    the private EKS API.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 384.0 Tm (5. Enable failure notifications, artifact bucket encryption/retention, CloudWatch logs, and a) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 372.0 Tm (    rollback/redeploy path. Start with a staging environment.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 355.0 Tm (The current repository has Kustomize YAML and no Helm chart. For the cleanest AWS-native path, either add) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 343.0 Tm (    a Helm chart and use the managed EKS deploy action, or use a VPC-connected CodeBuild deploy stage to) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 331.0 Tm (    run kubectl apply -k k8s/overlays/prod plus rollout checks. The EKS action avoids writing your own) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 319.0 Tm (    deploy shell, but its exact input fields and V2 pipeline constraints should be followed from the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 307.0 Tm (    current AWS tutorial. CodePipeline does not remove the need for ECR, IAM, cluster access, network) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 295.0 Tm (    access, tests, or rollout verification.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 278.0 Tm (AWS's EKS deploy action is available only for V2 pipelines and can deploy a Helm chart or Kubernetes) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 266.0 Tm (    manifests. An alternative is a CodeBuild project inside/connected to the cluster VPC running aws eks) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 254.0 Tm (    update-kubeconfig, kubectl apply, and rollout checks. For a private-only EKS API, a public hosted) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 242.0 Tm (    GitHub runner cannot reach the Kubernetes endpoint; use a self-hosted runner in the VPC or CodeBuild) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 230.0 Tm (    in the VPC. AWS CodePipeline EKS tutorial) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 213.0 Tm (| | GitHub Actions | CodePipeline + CodeBuild |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 203.6 Tm (|---|---|---|) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 194.2 Tm (| Source integration | Native GitHub triggers/PR checks | GitHub connection or mirrored source |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 184.8 Tm (| Credentials | OIDC role assumption | AWS service roles |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 175.4 Tm (| Runner/build | GitHub-hosted or self-hosted | CodeBuild managed or VPC build |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 166.0 Tm (| Best fit | GitHub-centric repo, familiar PR workflow | AWS-centered operations/compliance |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 156.6 Tm (| Cluster access | Hosted runner can deploy only if endpoint reachable; private cluster needs VPC) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 147.2 Tm (    runner | VPC CodeBuild can reach private cluster |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 137.8 Tm (| Cost model | Included minutes/plan plus AWS resources | AWS pipeline/build charges plus AWS resources) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 128.4 Tm (    |) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 114.0 Tm (Do not run both pipelines as independent writers to production. Pick one release authority, or clearly) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 102.0 Tm (    assign environments/stages to each.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 78.0 Tm (12. Step 9 - DNS, TLS, and ingress verification) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 8 of 11) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 6095 >>
+stream
+BT
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 738.0 Tm (Request/validate an ACM certificate in the same AWS region as the ALB. Create a Route 53 alias record to) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 726.0 Tm (    the ALB after it appears. Verify ALB listeners redirect HTTP to HTTPS, certificate hostname matches,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 714.0 Tm (    security groups allow only intended public ports, target groups show healthy targets, and /ready,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 702.0 Tm (    /healthz, and /api/tasks return expected responses.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 680.0 Tm (kubectl -n devops-app get ingress,svc,pods) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 670.9 Tm (kubectl -n devops-app describe ingress devops-app) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 661.8 Tm (kubectl -n devops-app get events --sort-by=.lastTimestamp) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 652.7 Tm (curl -fsS https://app.example.com/healthz) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 643.6 Tm (curl -fsS https://app.example.com/ready) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 634.5 Tm (curl -fsS https://app.example.com/api/tasks) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 615.4 Tm (The existing smoke script expects base URL and can be run against staging/prod after deployment. Do not) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 603.4 Tm (    expose a debug/admin endpoint publicly.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 579.4 Tm (13. Step 10 - monitoring, logs, alerts, operations) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 552.4 Tm (The repo includes Prometheus/Grafana for local Compose practice, and the API exports /metrics. For EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 540.4 Tm (    production, choose either AWS-native observability \(CloudWatch Container Insights/CloudWatch Logs,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 528.4 Tm (    Amazon Managed Service for Prometheus and Amazon Managed Grafana\) or a maintained Prometheus/Grafana) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 516.4 Tm (    stack. Configure retention, access control, encryption, and cost limits. Export structured) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 504.4 Tm (    application logs to stdout/stderr; collect them centrally. Add alarms for 5xx rate, latency, pod) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 492.4 Tm (    restarts, CPU/memory saturation, RDS connections/storage/CPU, ALB target health, and failed backups.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 480.4 Tm (    Define an on-call owner and runbooks.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 463.4 Tm (Backups: enable automated RDS backups and point-in-time recovery, test restore to a separate instance,) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 451.4 Tm (    and record RPO/RTO. A backup policy without restore tests is unproven. Deployments: retain previous) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 439.4 Tm (    image digests and use kubectl rollout history, kubectl rollout undo, or redeploy the prior SHA.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 427.4 Tm (    Database schema changes should follow expand/contract migration patterns so rollback is safe.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 403.4 Tm (14. Step 11 - production release and rollback checklist) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 376.4 Tm (Before first production traffic:) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 359.4 Tm (  - CI passes backend typecheck/tests, frontend build, Compose integration/smoke test, dependency/image) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 347.4 Tm (    scan, and manifest validation.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 335.4 Tm (  - Images are immutable SHA tags/digests in ECR; scan findings have an explicit policy.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 323.4 Tm (  - RDS is private, encrypted, multi-AZ as required, backed up, deletion-protected, and reachable only) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 311.4 Tm (    from app security group.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 299.4 Tm (  - No secrets in repository, image, logs, or GitHub plaintext variables; workload secret access is) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 287.4 Tm (    narrowly scoped.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 275.4 Tm (  - EKS nodes are private; cluster access uses roles/access entries; add-ons/controllers are supported) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 263.4 Tm (    and patched.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 251.4 Tm (  - ALB/ACM/DNS work, health checks are healthy, and TLS redirect is enforced.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 239.4 Tm (  - Resource requests/limits, probes, replica count, disruption budget, and AZ spreading are set.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 227.4 Tm (  - Alerts, dashboards, audit logs, incident contact, backup restore, and rollback steps are tested.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 215.4 Tm (  - Run a staging canary or limited rollout and verify task creation/listing before shifting all) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 203.4 Tm (    production traffic.) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 186.4 Tm (Rollback commands:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 164.4 Tm (kubectl -n devops-app rollout history deployment/backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 155.3 Tm (kubectl -n devops-app rollout undo deployment/backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 146.2 Tm (kubectl -n devops-app rollout status deployment/backend) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 137.1 Tm (kubectl -n devops-app rollout undo deployment/frontend) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 118.0 Tm (With GitOps, revert the desired-state commit and let the controller reconcile. Prefer redeploying the) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 106.0 Tm (    prior immutable image digest over rebuilding old source.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 82.0 Tm (15. Common failures and where to look) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 9 of 11) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 6809 >>
+stream
+BT
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 738.0 Tm (| Symptom | First checks |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 728.6 Tm (|---|---|) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 719.2 Tm (| ImagePullBackOff | image URI/tag in Deployment; ECR repository/region; node role ECR pull policy;) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 709.8 Tm (    kubectl describe pod. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 700.4 Tm (| CI gets AccessDenied assuming role | GitHub OIDC provider; exact sub branch/environment condition;) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 691.0 Tm (    workflow has id-token: write; role trust audience. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 681.6 Tm (| CI can assume AWS but kubectl forbidden | EKS access entry/access policy or RBAC; role ARN actually) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 672.2 Tm (    used by kubeconfig. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 662.8 Tm (| Pods cannot reach RDS | private routes/DNS; RDS security group source; worker/pod SG; DB subnet) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 653.4 Tm (    group; secret host/port; TLS settings. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 644.0 Tm (| ALB absent or targets unhealthy | AWS Load Balancer Controller logs/IAM; Ingress class/annotations;) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 634.6 Tm (    subnet tags; health-check path and service ports. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 625.2 Tm (| /api fails but frontend loads | nginx proxy service DNS; backend Service selector/port; readiness;) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 615.8 Tm (    CORS only if browser calls a different origin directly. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 606.4 Tm (| kubectl rollout stuck | kubectl describe deployment/pod, events, logs, readiness probe, resource) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 597.0 Tm (    limits, DB readiness, image pull. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 587.6 Tm (| HPA has unknown metrics | metrics-server or CloudWatch/Prometheus adapter and resource requests. |) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 573.2 Tm (Useful commands:) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 551.2 Tm (kubectl -n devops-app get all) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 542.1 Tm (kubectl -n devops-app get events --sort-by=.lastTimestamp) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 533.0 Tm (kubectl -n devops-app describe pod POD_NAME) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 523.9 Tm (kubectl -n devops-app logs deploy/backend --all-pods=true --tail=200) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 514.8 Tm (kubectl -n kube-system logs deploy/aws-load-balancer-controller --tail=200) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 505.7 Tm (aws eks describe-cluster --name devops-app-eks --region "$AWS_REGION") Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 479.6 Tm (16. Cleanup for a practice environment) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 452.6 Tm (First delete application ingress so ALB is removed, then database \(after exporting anything needed\), then) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 440.6 Tm (    cluster. Keep or delete ECR images intentionally. RDS deletion protection must be disabled and a) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 428.6 Tm (    final snapshot handled deliberately. Remove NAT gateways and load balancers if the cluster stack does) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 416.6 Tm (    not clean them up. Verify Cost Explorer after cleanup.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 394.6 Tm (kubectl delete -k k8s/overlays/prod) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 385.5 Tm (# Take/verify final RDS snapshot, then delete RDS and subnet group when safe.) Tj
+0.12 0.12 0.12 rg /F3 8.1 Tf 1 0 0 1 48 376.4 Tm (eksctl delete cluster -f cluster.yaml) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 357.3 Tm (Deletion is irreversible for data without a backup. For real production, use reviewed IaC destroy plans) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 345.3 Tm (    and retention policies rather than copying cleanup commands blindly.) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 321.3 Tm (17. How this relates to the repository files) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 294.3 Tm (| Repository path | Role / production adaptation |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 284.9 Tm (|---|---|) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 275.5 Tm (| backend/src/server.ts, app.ts, db.ts | API startup, routes, readiness, startup migration; move) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 266.1 Tm (    production migrations to a Job. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 256.7 Tm (| frontend/src, frontend/nginx.conf | React SPA and /api reverse proxy; validate service DNS and health) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 247.3 Tm (    checks. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 237.9 Tm (| backend/Dockerfile, frontend/Dockerfile | Multi-stage images; consider digest pinning and hardened) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 228.5 Tm (    runtime. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 219.1 Tm (| docker-compose.yml | Local integration stack; not a production scheduler/database setup. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 209.7 Tm (| k8s/03-backend.yaml, 04-frontend.yaml | Base Deployment/Service/HPA; make production overlay with ECR) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 200.3 Tm (    images and stronger policies. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 190.9 Tm (| k8s/02-postgres.yaml, 01-postgres-secret.yaml | Local Kubernetes learning only; replace with RDS +) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 181.5 Tm (    Secrets Manager integration. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 172.1 Tm (| k8s/05-ingress.yaml | Minikube nginx Ingress; replace with AWS ALB Ingress. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 162.7 Tm (| .github/workflows/ci.yml | Existing CI + GHCR push; change registry to ECR and require scans before) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 153.3 Tm (    deploy. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 143.9 Tm (| .github/workflows/deploy-eks.yml | Existing manual GHCR deployment; replace/manual-gate with OIDC +) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 134.5 Tm (    ECR SHA deployment or choose CodePipeline. |) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 125.1 Tm (| monitoring/ and docker-compose.monitoring.yml | Local Prometheus/Grafana exercise; production needs) Tj
+0.15 0.15 0.15 rg /F3 7.4 Tf 1 0 0 1 48 115.7 Tm (    persistent, access-controlled monitoring and alerting. |) Tj
+0.10 0.22 0.38 rg /F2 15.0 Tf 1 0 0 1 48 94.3 Tm (18. Official references) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 67.3 Tm (  - Create an EKS cluster) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 10 of 11) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 1255 >>
+stream
+BT
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 738.0 Tm (  - eksctl create/manage clusters) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 726.0 Tm (  - EKS best practices: load balancing) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 714.0 Tm (  - EKS access entries) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 702.0 Tm (  - CodePipeline deploy to EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 690.0 Tm (  - Use Secrets Manager secrets in EKS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 678.0 Tm (  - EKS add-ons) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 666.0 Tm (  - GitHub Actions OIDC in AWS) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 654.0 Tm (  - ECR user guide) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 637.0 Tm (---) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 620.0 Tm (Suggested learning order: local app -> Compose -> local Kubernetes \(kind/minikube\) -> ECR image publish) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 608.0 Tm (    -> EKS staging -> RDS/secrets/ALB -> CI/CD -> production controls. Keep the simple local workflow) Tj
+0.12 0.12 0.12 rg /F1 9.0 Tf 1 0 0 1 48 596.0 Tm (    intact while progressively replacing learning-only infrastructure with managed AWS services.) Tj
+0.4 0.4 0.4 rg /F1 8 Tf 1 0 0 1 527 24 Tm (Page 11 of 11) Tj
+ET
+endstream
+endobj
+xref
+0 28
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000191 00000 n 
+0000000261 00000 n 
+0000000336 00000 n 
+0000000404 00000 n 
+0000000550 00000 n 
+0000007853 00000 n 
+0000007999 00000 n 
+0000013341 00000 n 
+0000013489 00000 n 
+0000019495 00000 n 
+0000019643 00000 n 
+0000026399 00000 n 
+0000026547 00000 n 
+0000032992 00000 n 
+0000033140 00000 n 
+0000038960 00000 n 
+0000039108 00000 n 
+0000045872 00000 n 
+0000046020 00000 n 
+0000053323 00000 n 
+0000053471 00000 n 
+0000059619 00000 n 
+0000059767 00000 n 
+0000066629 00000 n 
+0000066777 00000 n 
+trailer
+<< /Size 28 /Root 1 0 R >>
+startxref
+68085
+%%EOF

@@ -1,0 +1,22 @@
+# Needs the AWS Load Balancer Controller installed in the cluster.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devops-app
+  namespace: devops-app
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing   # public
+    alb.ingress.kubernetes.io/target-type: ip           # send straight to pod IPs
+spec:
+  ingressClassName: alb
+  rules:
+    - http:                         # no host -> works on the ALB's own address
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: backend, port: { number: 4000 } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 80 } }
