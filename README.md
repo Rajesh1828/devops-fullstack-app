@@ -61,7 +61,8 @@ make up              # builds both images, starts db → backend → frontend
 open http://localhost:8080
 make smoke           # end-to-end smoke test
 make logs
-make down            # stop + delete DB volume
+make down            # stop (keeps your data)
+make clean           # stop + DELETE the DB data (fresh start)
 ```
 Things to try: `docker images` (compare image sizes with multi-stage builds), `docker compose ps`
 (healthchecks), kill the db and watch `/ready` return 503.

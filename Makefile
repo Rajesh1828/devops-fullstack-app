@@ -1,4 +1,4 @@
-.PHONY: help install dev-db dev-backend dev-frontend test up down logs monitoring smoke k8s-up k8s-down k8s-images
+.PHONY: help install dev-db dev-backend dev-frontend test up down clean logs monitoring smoke k8s-up k8s-down k8s-images
 
 help:            ## Show commands
 	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -23,7 +23,10 @@ test:            ## Run backend tests + frontend build
 up:              ## Build & run full stack in Docker (http://localhost:8080)
 	docker compose up -d --build --wait
 
-down:            ## Stop stack and delete DB volume
+down:            ## Stop everything, KEEP the database data
+	docker compose -f docker-compose.yml -f docker-compose.monitoring.yml down
+
+clean:           ## Stop everything and DELETE the database data (fresh start)
 	docker compose -f docker-compose.yml -f docker-compose.monitoring.yml down -v
 
 logs:            ## Tail container logs

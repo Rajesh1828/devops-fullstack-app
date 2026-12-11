@@ -178,7 +178,8 @@ make up               # = docker compose up -d --build --wait
 open http://localhost:8080
 docker compose ps     # all 3 containers should be "healthy"
 make logs             # watch the logs (Ctrl+C to stop)
-make down             # stop everything and delete the DB data
+make down             # stop everything (keeps your data)
+make clean            # stop + DELETE the DB data (fresh start)
 ```
 
 **What happens:**

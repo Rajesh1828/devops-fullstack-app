@@ -1,20 +1,31 @@
-# Usage: docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d
+# Usage: make monitoring
+#   (= docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build)
+#
+# The config files are COPIED into the images at build time (not bind-mounted),
+# so this works even when Docker Desktop's file sharing doesn't include the project folder.
+# After editing monitoring/*.yml, run "make monitoring" again to rebuild.
 services:
   prometheus:
-    image: prom/prometheus:latest
-    volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    build:
+      context: ./monitoring
+      dockerfile_inline: |
+        FROM prom/prometheus:latest
+        COPY prometheus.yml /etc/prometheus/prometheus.yml
+    image: devops-prometheus:local
     ports:
       - "9090:9090"
     depends_on:
       - backend
 
   grafana:
-    image: grafana/grafana:latest
+    build:
+      context: ./monitoring/grafana
+      dockerfile_inline: |
+        FROM grafana/grafana:latest
+        COPY provisioning /etc/grafana/provisioning
+    image: devops-grafana:local
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin
-    volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
       - "3000:3000"
     depends_on:
