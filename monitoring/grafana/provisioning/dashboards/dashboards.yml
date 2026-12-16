@@ -1,0 +1,11 @@
+# Tells Grafana: "on startup, load every dashboard JSON file from the json/ folder".
+# Same idea as datasources/prometheus.yml: setup by file instead of by clicking.
+apiVersion: 1
+providers:
+  - name: devops-dashboards
+    folder: DevOps App               # folder name shown in Grafana's Dashboards list
+    type: file
+    disableDeletion: true            # can't delete it from the UI (the file is the source of truth)
+    allowUiUpdates: true             # you may edit it in the UI, but export to JSON to keep changes
+    options:
+      path: /etc/grafana/provisioning/dashboards/json
